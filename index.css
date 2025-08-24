@@ -1,0 +1,115 @@
+
+
+body {
+  margin: 0;
+  background-color: white;
+  color: rgb(60, 60, 60);
+  font-family: fantasy;
+  overflow: scroll;
+  user-select: none;
+}
+
+section {
+  display: grid;
+  place-items: center;
+  align-content: flex-start;
+  /* border: 5px solid red; */
+}
+
+
+p{
+  font-size: larger;
+}
+
+
+input{
+  width: 7rem;
+  height: 2rem;
+}
+
+
+
+
+
+#div_buttons_wievieleWürfel{
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    margin-top: 3rem;
+}
+
+
+#div_würfelAngr, #div_würfelVert{
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+
+button[data-state="true"] {
+  background-color: green;
+  color: white;
+}
+
+button[data-state="false"] {
+  background-color: red;
+  color: white;
+}
+
+
+
+button{
+    width: 5rem;
+    height: 5rem;
+    background-color: aliceblue;
+    border: 1px solid gray;
+    border-radius: 0.4rem;
+}
+
+
+#button_würfeln{
+  margin: 2rem;
+}
+
+
+
+
+#div_inputs_numbers{
+  display: flex;
+  justify-content: center;
+  border: 2px solid green;
+}
+
+
+
+
+.div_einzelneInputs {
+  position: relative;
+  display: inline-block;
+  width: 120px; /* Beispiel */
+  margin: 0.5rem;
+  border: 2px solid blue;
+}
+
+.div_einzelneInputs input{
+  width: 100%;
+  padding-right: 40px;        /* Platz für den Text */
+  box-sizing: border-box;
+}
+
+.div_einzelneInputs .span_minusRunde,
+.div_einzelneInputs .span_minusInsg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: gray;
+  font-size: 0.9em;
+  pointer-events: none;
+}
+
+.div_einzelneInputs .span_minusRunde {
+  right: 35px;
+}
+.div_einzelneInputs .span_minusInsg {
+  right: 5px;
+}

@@ -32,10 +32,11 @@ window.onload = function(){ //gespeicherte werte übernehmen
     input_Truppen_Angr.value = alleVariablen.AnzahlTruppenAngr - alleVariablen.minusLetzteRundeAngr;
     input_Truppen_Vert.value = alleVariablen.AnzahlTruppenVert - alleVariablen.minusLetzteRundeVert;
 
-    input_allesAnzeigen();
-
+    
     input_Truppen_Angr.value = alleVariablen.AnzahlTruppenAngr;
     input_Truppen_Vert.value = alleVariablen.AnzahlTruppenVert;
+
+    input_allesAnzeigen();
 }
 
 
@@ -99,8 +100,6 @@ const alleVariablen = createPersistentStore("test", {
 
   minusInsgesamtAngr : 0,
   minusInsgesamtVert : 0,
-
-
 });
 
 

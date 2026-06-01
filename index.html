@@ -9,39 +9,51 @@
 <body>
     
 <section>
-<div id="div_buttons_wievieleWürfel">
-    <div id="div_würfelAngr">
-        <p>Angreifer</p>
-        <button id="button_angr1" class="buttons_Angr"></button>
-        <button id="button_angr2" class="buttons_Angr"></button>
-        <button id="button_angr3" class="buttons_Angr"></button>
-    </div>
-    <div id="div_würfelVert">
-        <p>Verteidiger</p>
-        <button id="button_vert1" class="buttons_Vert"></button>
-        <button id="button_vert2" class="buttons_Vert"></button>
-        <button id="button_vert3" class="buttons_Vert"></button>
-    </div>
-</div>
+    <h1>Risiko</h1>
 
-<button id="button_würfeln">Würfeln</button>
-
-<div id="div_inputs_numbers">
-    <div class="div_einzelneInputs">
-        <input type="number" id="input_Truppen_Angr" placeholder="...">
-            <span class="span_minusRunde">(-0)</span>
-            <span class="span_minusInsg">(-10)</span>
+    <div id="div_zsm_Würfel"> <!-- parent -->
+        <div class="div_Überschriften">
+            <p>Angreifer</p>
+            <p>Verteidiger</p>
+        </div>
+        
+        <div id="div_alleWürfel">
+            <div id="div_würfelAngr">
+                <button id="button_angr1" class="buttons_Angr"></button>
+                <button id="button_angr2" class="buttons_Angr"></button>
+                <button id="button_angr3" class="buttons_Angr"></button>
+            </div>
+            <div id="div_würfelVert">
+                <button id="button_vert1" class="buttons_Vert"></button>
+                <button id="button_vert2" class="buttons_Vert"></button>
+                <button id="button_vert3" class="buttons_Vert"></button>
+            </div>
+        </div>
     </div>
-    <div class="div_einzelneInputs">
-        <input type="number" id="input_Truppen_Vert" placeholder="...">
-            <span class="span_minusRunde">(-0)</span>
-            <span class="span_minusInsg">(-10)</span>
-    </div>
-</div>
 
+    <button id="button_würfeln">Würfeln</button>
+
+    <div id="div_zsm_Truppen">
+        <div class="div_Überschriften">
+            <p class="p_Truppen">Truppen Angreifer:</p>
+            <p class="p_Truppen">Truppen Verteidiger:</p>
+        </div>
+        <div id="div_inputs_numbers">
+            <div class="div_einzelneInputs">
+                <input type="number" id="input_Truppen_Angr" placeholder="...">
+                    <span class="span_minusRunde" id="span_minusRunde_Angr">(-0)</span>
+                    <span class="span_minusInsg" id="span_minusInsg_Angr">(-10)</span>
+            </div>
+            <div class="div_einzelneInputs">
+                <input type="number" id="input_Truppen_Vert" placeholder="...">
+                    <span class="span_minusRunde" id="span_minusRunde_Vert">(-0)</span>
+                    <span class="span_minusInsg" id="span_minusInsg_Vert">(-10)</span>
+            </div>
+        </div>
+    </div>
 
 </section>
-
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <script src="index.js"></script>
 </body>
 </html>

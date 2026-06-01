@@ -88,16 +88,17 @@ const alleVariablen = createPersistentStore("test", {
   WürfelImSpielAngr : [false, false, false],
   WürfelImSpielVert : [false, false, false],
     
-  gewürfelteZahlenVert : [],
   gewürfelteZahlenAngr : [],
+  gewürfelteZahlenVert : [],
     
-  AnzahlTruppenVert : 0,
   AnzahlTruppenAngr : 0,
+  AnzahlTruppenVert : 0,
 
-  minusLetzteRundeVert : 0,
   minusLetzteRundeAngr : 0,
+  minusLetzteRundeVert : 0,
 
-  minusInsgesamt : [0, 0],
+  minusInsgesamtAngr : 0,
+  minusInsgesamtVert : 0,
 
 
 });
@@ -112,8 +113,10 @@ const input_Truppen_Angr = document.getElementById("input_Truppen_Angr");
 const input_Truppen_Vert = document.getElementById("input_Truppen_Vert");
 
 
-const span_minusRunde = Array.from(document.querySelectorAll(".span_minusRunde"));
-const span_minusInsg = Array.from(document.querySelectorAll(".span_minusInsg"));
+const span_minusRunde_Angr = document.getElementById("span_minusRunde_Angr");
+const span_minusRunde_Vert = document.getElementById("span_minusRunde_Vert");
+const span_minusInsg_Angr = document.getElementById("span_minusInsg_Angr");
+const span_minusInsg_Vert = document.getElementById("span_minusInsg_Vert");
 
 
 
@@ -138,6 +141,41 @@ const span_minusInsg = Array.from(document.querySelectorAll(".span_minusInsg"));
 
 
 
+
+function zündeKonfettiAmElement(htmlElement, side) {
+    // Holt die genauen Pixel-Koordinaten des Buttons auf dem Bildschirm
+    const rect = htmlElement.getBoundingClientRect();
+
+    // Berechnet die Mitte des Buttons im Verhältnis zur gesamten Bildschirmgröße
+    const xMitte = (rect.left + rect.width / 2) / window.innerWidth;
+    const yMitte = (rect.top + rect.height / 2) / window.innerHeight;
+
+    // Konfetti genau dort explodieren lassen
+    confetti({
+      // --- MENGE & BEWEGUNG ---
+      particleCount: 10,
+      angle: 90,
+      spread: 360,
+      startVelocity: 5,
+      decay: 0.9,
+      gravity: 0,
+      drift: 0,
+
+      // --- POSITION & TIMING ---
+      origin: { x: xMitte, y: yMitte },
+      ticks: 150,                // Zahl | Lebensdauer der Schnipsel in Bildern, bevor sie sich komplett auflösen (höher = fliegen länger)
+
+      // --- AUSSEHEN & FORMEN ---
+      colors: side === 'Angr' ? ['#d84d4d', '#dd9f9f', '#dd7b2a'] : ['#5676cf', '#aadae9', '#5d72ec'],
+      shapes: ['square', 'circle'],
+      scalar: 1,
+
+      // --- EXTRA FLAGS ---
+      disableForReducedMotion: true,
+      zIndex: 100
+    });
+
+}
 
 
 
@@ -201,9 +239,15 @@ document.getElementById("button_würfeln").addEventListener("click", () => {
     alleVariablen.AnzahlTruppenVert = input_Truppen_Vert.value;
     alleVariablen.AnzahlTruppenAngr = input_Truppen_Angr.value;
 
+    // Wir entfernen bei JEDEM Würfel die Gewinner- und Verlierer-Klassen
+    const alleWuerfel = document.querySelectorAll('.buttons_Angr, .buttons_Vert');
+    alleWuerfel.forEach(wuerfel => {
+        wuerfel.classList.remove('wuerfel-gewinner', 'wuerfel-verlierer');
+    });
 
 
-    würfelImSpielSortieren();
+
+  würfelImSpielSortieren(); // Farben sortieren, damit die true Werte oben sind
 
 
 
@@ -225,61 +269,42 @@ document.getElementById("button_würfeln").addEventListener("click", () => {
 
 
 
-
-
   //ergebnisse anzeigen
     würfelErgebnisseAnzeigen();
 
 
+    // Zahlen vergleichen und Gewinner/Verlierer ermitteln
+    for (let i = 0; i < 3; i++) {
+      if(alleVariablen.gewürfelteZahlenAngr[i] != null & alleVariablen.gewürfelteZahlenVert[i] != null){
+        if(alleVariablen.gewürfelteZahlenAngr[i] <= alleVariablen.gewürfelteZahlenVert[i]){
+          alleVariablen.minusLetzteRundeAngr++;
 
+          buttonsVert[i].classList.add('wuerfel-gewinner');
+          buttonsAngr[i].classList.add('wuerfel-verlierer');
+          zündeKonfettiAmElement(buttonsVert[i], 'Vert');
+        }else{
+          alleVariablen.minusLetzteRundeVert++;
 
-
-  //Zahlen oben vergleichen
-  if(alleVariablen.gewürfelteZahlenAngr[0] != null & alleVariablen.gewürfelteZahlenVert[0] != null){
-     if(alleVariablen.gewürfelteZahlenAngr[0] <= alleVariablen.gewürfelteZahlenVert[0]){
-      alleVariablen.minusLetzteRundeAngr++;
-
-    }else{
-      alleVariablen.minusLetzteRundeVert++;
-
+          buttonsAngr[i].classList.add('wuerfel-gewinner');
+          buttonsVert[i].classList.add('wuerfel-verlierer');
+          zündeKonfettiAmElement(buttonsAngr[i], 'Angr');
+        }
+      }
     }
-  }
-    
-  //Zahlen mitte vergleichen
-  if(alleVariablen.gewürfelteZahlenAngr[1] != null & alleVariablen.gewürfelteZahlenVert[1] != null){
-      if(alleVariablen.gewürfelteZahlenAngr[1] <= alleVariablen.gewürfelteZahlenVert[1]){
-      alleVariablen.minusLetzteRundeAngr++;
 
-    }else{
-      alleVariablen.minusLetzteRundeVert++;
-
-    }
-  }
-  
-  //Zahlen unten vergleichen
-  if(alleVariablen.gewürfelteZahlenAngr[2] != null & alleVariablen.gewürfelteZahlenVert[2] != null){
-     if(alleVariablen.gewürfelteZahlenAngr[2] <= alleVariablen.gewürfelteZahlenVert[2]){
-      alleVariablen.minusLetzteRundeAngr++;
-
-    }else{
-      alleVariablen.minusLetzteRundeVert++;
-
-    }
-  }
 
     
-  //Zahl verlorene Truppen insg. anzeigen (2.span)
+  //Zahl verlorene Truppen insg. anzeigen (roter span)
   //Angr
-  alleVariablen.minusInsgesamt[0] += alleVariablen.minusLetzteRundeAngr;
-
+  alleVariablen.minusInsgesamtAngr += alleVariablen.minusLetzteRundeAngr;
   //Vert
-  alleVariablen.minusInsgesamt[1] += alleVariablen.minusLetzteRundeVert;
+  alleVariablen.minusInsgesamtVert += alleVariablen.minusLetzteRundeVert;
 
 
 
   //Zahl Truppen insg anzeigen
-    input_Truppen_Angr.value = alleVariablen.AnzahlTruppenAngr - alleVariablen.minusLetzteRundeAngr;
-    input_Truppen_Vert.value = alleVariablen.AnzahlTruppenVert - alleVariablen.minusLetzteRundeVert;
+  input_Truppen_Angr.value = alleVariablen.AnzahlTruppenAngr - alleVariablen.minusLetzteRundeAngr;
+  input_Truppen_Vert.value = alleVariablen.AnzahlTruppenVert - alleVariablen.minusLetzteRundeVert;
 
   input_allesAnzeigen();
 
@@ -299,7 +324,7 @@ document.getElementById("button_würfeln").addEventListener("click", () => {
 input_Truppen_Angr.addEventListener("input", (e) => {
   if (e.isTrusted) { // nur echte Benutzereingaben
     alleVariablen.minusLetzteRundeAngr = 0;
-    alleVariablen.minusInsgesamt[0] = 0;
+    alleVariablen.minusInsgesamtAngr = 0;
 
     input_allesAnzeigen();
   }
@@ -308,7 +333,7 @@ input_Truppen_Angr.addEventListener("input", (e) => {
 input_Truppen_Vert.addEventListener("input", (e) => {
   if (e.isTrusted) { // nur echte Benutzereingaben
     alleVariablen.minusLetzteRundeVert = 0;
-    alleVariablen.minusInsgesamt[1]= 0;
+    alleVariablen.minusInsgesamtVert= 0;
 
     input_allesAnzeigen();
   }
@@ -324,15 +349,30 @@ function würfeln(){
 
 
 function input_allesAnzeigen(){
-  //Zahl verlorene Truppen anzeigen (1.span)
-    span_minusRunde[0].textContent = " (-" + alleVariablen.minusLetzteRundeAngr + ")";
-    span_minusRunde[1].textContent = " (-" + alleVariablen.minusLetzteRundeVert + ")";
+  // für CSS, damit für 1-3 stellige Zahlen die Abstände von orangem Span zum roten Span passen
+  document.documentElement.style.setProperty(
+    '--span_minusRunde_left', 
+    ((10 <= alleVariablen.minusInsgesamtAngr && alleVariablen.minusInsgesamtAngr < 100) ? '40' : 
+    (100 <= alleVariablen.minusInsgesamtAngr && alleVariablen.minusInsgesamtAngr < 1000) ? '48' : 
+    (1000 <= alleVariablen.minusInsgesamtAngr) ? '60' : '32') + 'px' // <-- Das + 'px' gilt jetzt für ALLE Werte!
+  );
 
-  //Zahl verlorene Truppen insg. anzeigen (2.span)
+  document.documentElement.style.setProperty(
+    '--span_minusRunde_right', 
+    ((10 <= alleVariablen.minusInsgesamtVert && alleVariablen.minusInsgesamtVert < 100) ? '40' : 
+    (100 <= alleVariablen.minusInsgesamtVert && alleVariablen.minusInsgesamtVert < 1000) ? '48' : 
+    (1000 <= alleVariablen.minusInsgesamtVert) ? '60' : '32') + 'px'
+  );
+
+  //Zahl verlorene Truppen anzeigen (orangener span)
+    span_minusRunde_Angr.textContent = " (-" + alleVariablen.minusLetzteRundeAngr + ")";
+    span_minusRunde_Vert.textContent = " (-" + alleVariablen.minusLetzteRundeVert + ")";
+
+  //Zahl verlorene Truppen insg. anzeigen (roter span)
   //Angr
-    span_minusInsg[0].textContent = " (-" + alleVariablen.minusInsgesamt[0] + ")";
+    span_minusInsg_Angr.textContent = " (-" + alleVariablen.minusInsgesamtAngr + ")";
   //Vert
-    span_minusInsg[1].textContent = " (-" + alleVariablen.minusInsgesamt[1] + ")";
+    span_minusInsg_Vert.textContent = " (-" + alleVariablen.minusInsgesamtVert + ")";
 }
 
 

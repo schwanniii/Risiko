@@ -1,115 +1,240 @@
+/* ==========================================
+   1. GLOBALE LAYOUT-STILE & EBENEN-DEBUGGER
+   ========================================== */
 
+:root {
+  --span_minusRunde_right: 32px;
+  --span_minusRunde_left: 32px;
+}
 
 body {
   margin: 0;
   background-color: white;
-  color: rgb(60, 60, 60);
-  font-family: fantasy;
+  color: rgb(0, 0, 0);
+  font-family: arial, sans-serif;
   overflow: scroll;
   user-select: none;
 }
+
+/* Dein genialer Ebenen-Debugger bleibt aktiv */
+/* body > * { outline: 1px solid red; }
+body > * > * { outline: 2px solid orange; }
+body > * > * > * { outline: 3px solid green; }
+body > * > * > * > * { outline: 4px solid blue; }
+body > * > * > * > * > * { outline: 5px solid purple; } */
 
 section {
   display: grid;
   place-items: center;
   align-content: flex-start;
-  /* border: 5px solid red; */
 }
 
-
-p{
+p {
   font-size: larger;
 }
 
+/* ==========================================
+   2. DER WÜRFEL-BEREICH (Oben)
+   ========================================== */
 
-input{
-  width: 7rem;
-  height: 2rem;
-}
-
-
-
-
-
-#div_buttons_wievieleWürfel{
-    display: flex;
-    justify-content: center;
-    gap: 4rem;
-    margin-top: 3rem;
-}
-
-
-#div_würfelAngr, #div_würfelVert{
+/* Container für den gesamten Würfel-Bereich */
+#div_zsm_Würfel {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-}
-
-
-button[data-state="true"] {
-  background-color: green;
-  color: white;
-}
-
-button[data-state="false"] {
-  background-color: red;
-  color: white;
-}
-
-
-
-button{
-    width: 5rem;
-    height: 5rem;
-    background-color: aliceblue;
-    border: 1px solid gray;
-    border-radius: 0.4rem;
-}
-
-
-#button_würfeln{
-  margin: 2rem;
-}
-
-
-
-
-#div_inputs_numbers{
-  display: flex;
-  justify-content: center;
-  border: 2px solid green;
-}
-
-
-
-
-.div_einzelneInputs {
-  position: relative;
-  display: inline-block;
-  width: 120px; /* Beispiel */
-  margin: 0.5rem;
-  border: 2px solid blue;
-}
-
-.div_einzelneInputs input{
+  gap: 1rem;
+  background: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
   width: 100%;
-  padding-right: 40px;        /* Platz für den Text */
+  max-width: 600px; /* Hält das Dashboard kompakt */
   box-sizing: border-box;
 }
 
+/* Die Zeile, in der links Angreifer und rechts Verteidiger steht */
+.div_Überschriften {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
+
+.div_Überschriften p {
+  margin: 0;
+  font-weight: bold;
+}
+/* .div_Überschriften p:last-child {
+  text-align: right; /* Verteidiger-Schrift nach rechts 
+} */
+
+/* Container für alle Würfel */
+#div_alleWürfel {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Angreifer- und Verteidiger-Spalten (Wieder UNTEREINANDER wie von dir gewünscht) */
+#div_würfelAngr, 
+#div_würfelVert {
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  gap: 1.5rem;
+  padding: 15px;
+  border-radius: 6px;
+  flex: 1;
+}
+
+/* --- HINTERGRUND-FARBEN FÜR DIE SEITEN --- */
+#div_würfelAngr {
+  background-color: rgba(217, 83, 79, 0.08); /* Sanftes Rot für Angreifer */
+}
+
+#div_würfelVert {
+  background-color: rgba(2, 117, 216, 0.08);  /* Sanftes Blau für Verteidiger */
+}
+
+/* ==========================================
+   3. BUTTONS (Würfel & Würfeln-Aktion)
+   ========================================== */
+
+button {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 0.4rem;
+  border: 2px solid gray;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.1s, background-color 0.2s;
+}
+
+/* Der Gewinner-Würfel bekommt ein weiches, grünes Glühen */
+.wuerfel-gewinner {
+    box-shadow: 0 0 10px rgb(187, 174, 0);
+    border-color: rgb(187, 174, 0) !important;
+    transform: scale(1.03); /* Minimaler Plopp-Effekt */
+    transition: all 0.3s ease;
+}
+
+/* Der Verlierer tritt dezent in den Hintergrund */
+.wuerfel-verlierer {
+    opacity: 0.9;
+    transition: all 0.3s ease;
+}
+
+/* Deine funktionale Status-Färbung (aktiviert/deaktiviert) */
+button[data-state="true"] {
+  background-color: #5cb85c; /* Knalliges Grün für ausgewählt */
+  color: white;
+  border-color: #4cae4c;
+}
+
+button[data-state="false"] {
+  background-color: #d9534f; /* Knalliges Rot für nicht ausgewählt */
+  color: white;
+  border-color: #d43f3a;
+}
+
+button:active {
+  transform: scale(0.975);
+}
+
+/* Der große Würfeln-Button in der Mitte */
+#button_würfeln {
+  margin: 1.5rem;
+  padding: 12px 50px;
+  height: auto;
+  width: auto;
+  font-size: 1.2rem;
+  background-color: aliceblue;
+  color: black;
+  border: 1px solid gray;
+}
+
+/* ==========================================
+   4. TRUPPEN-BEREICH (Unten)
+   ========================================== */
+
+#div_zsm_Truppen {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: white;
+  padding: 0px 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  width: 100%;
+  max-width: 600px;
+  box-sizing: border-box;
+}
+
+/* Überschriften für die Truppen */
+#Truppenanzahlen {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.p_Truppen {
+  flex: 1;
+  margin: 0;
+  font-size: medium;
+  font-weight: bold;
+}
+#Truppenanzahlen .p_Truppen:last-child {
+  text-align: right;
+}
+
+/* Container für die Inputs */
+#div_inputs_numbers {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Die einzelnen Input-Boxen (Deine absolute Positionierung gerettet) */
+.div_einzelneInputs {
+  position: relative;
+  display: inline-block;
+  flex: 1;
+  box-sizing: border-box;
+}
+
+.div_einzelneInputs input {
+  width: 100%;
+  height: 2.5rem;
+  padding-right: 55px; /* Genug Platz, damit die Zahlen nicht mit den Spans überlappen */
+  font-size: 1.1em;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  text-align: left;
+  padding-left: 10px;
+}
+
+/* Deine absolut platzierten Spans im Input-Feld */
 .div_einzelneInputs .span_minusRunde,
 .div_einzelneInputs .span_minusInsg {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  color: gray;
-  font-size: 0.9em;
+  font-size: 0.85em;
+  font-weight: bold;
   pointer-events: none;
 }
 
-.div_einzelneInputs .span_minusRunde {
-  right: 35px;
+/* Runde Verluste (Gelb/Orange) und Gesamtverluste (Dunkelrot) */
+#span_minusRunde_Angr {
+  right: var(--span_minusRunde_left);
+  color: #f0ad4e; 
+}
+#span_minusRunde_Vert {
+  right: var(--span_minusRunde_right);
+  color: #f0ad4e; 
 }
 .div_einzelneInputs .span_minusInsg {
-  right: 5px;
+  right: 7px;
+  color: #d9534f;
 }

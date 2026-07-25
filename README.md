@@ -2,7 +2,7 @@
 
 # Risiko (Begleiter-App)
 
-## [im Browser öffnen →](https://schwanniii.github.io/Risiko/)
+## [im Browser öffnen →](https://jannis-buesing.github.io/Risiko/)
 
   <img src="./preview/Risiko.gif" alt="Anwendungsvorschau" width="100%">
 </div>
@@ -23,6 +23,6 @@
 
 ## Feedback
 
-[Fehler melden](https://github.com/schwanniii/Risiko/issues) - [Feature vorschlagen](https://github.com/schwanniii/Risiko/issues)
+[Fehler melden](https://github.com/jannis-buesing/Risiko/issues) - [Feature vorschlagen](https://github.com/jannis-buesing/Risiko/issues)
 
 </div>
